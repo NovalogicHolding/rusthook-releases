@@ -138,13 +138,8 @@ it. When one has a new version, choose **Update**. Nothing is installed without 
 it, and **Roll back** puts the version before back. An update that doesn't start is rolled back
 on its own. [How updates work](https://docs.rusthook.org/guide/updates.md)
 
-Each release has:
-
-| File | What it is |
-|---|---|
-| `RustHook-<version>.zip` | everything, for a new install |
-| `RustHook.asi`, `updater.exe` | what the in-game updater installs |
-| `native_trainer.dll` | the Native Trainer, for its own updates |
+Each release is one file, `RustHook-<version>.zip`: everything for a new install, and what the
+in-game updater installs RustHook and the Native Trainer from.
 
 ## Requirements
 
