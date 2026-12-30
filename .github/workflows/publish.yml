@@ -1,0 +1,50 @@
+name: Publish
+
+# The release workflow of RustHook pushes a branch publish/vX.Y.Z here, with the build and its
+# notes in release/. This makes the release vX.Y.Z from it, tagged on main so the tag holds no
+# build files, and then removes the branch. A file release/draft makes the release a draft.
+on:
+    push:
+        branches: ['publish/v*']
+
+permissions:
+    contents: write
+
+concurrency:
+    group: publish
+
+jobs:
+    publish:
+        name: Publish
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        env:
+            GH_TOKEN: ${{ github.token }}
+            GH_REPO: ${{ github.repository }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: The release
+              run: |
+                  set -euo pipefail
+                  tag="${GITHUB_REF_NAME#publish/}"
+                  if gh release view "$tag" > /dev/null 2>&1; then
+                      echo "$tag is released already"
+                      exit 0
+                  fi
+                  test -f release/notes.md || { echo "release/notes.md is missing"; exit 1; }
+                  draft=()
+                  if [ -e release/draft ]; then draft=(--draft); fi
+                  files=()
+                  for f in release/*; do
+                      case "$(basename "$f")" in
+                          notes.md|draft) ;;
+                          *) files+=("$f") ;;
+                      esac
+                  done
+                  gh release create "$tag" --target main --title "RustHook ${tag#v}" \
+                      --notes-file release/notes.md "${draft[@]}" "${files[@]}"
+                  echo "Released $tag"
+
+            - name: Remove the branch
+              run: git push -q origin --delete "$GITHUB_REF_NAME"
