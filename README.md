@@ -61,8 +61,8 @@ teleports and the world.
 
 ### Plays well with others
 
-RustHook runs next to other script loaders and hooks without getting in their way, and works
-with FusionFix.
+RustHook runs next to ScriptHook, ScriptHookDotNet (also CE), aCompleteEditionHook and
+FusionFix without getting in their way. [More](#runs-next-to-the-mods-you-already-have)
 
 </td>
 </tr>
@@ -85,6 +85,21 @@ Small fixes for bugs GTA IV has had since release, such as car washes standing i
 </td>
 </tr>
 </table>
+
+## Runs next to the mods you already have
+
+RustHook runs alongside every mod loader GTA IV already has. Keep what you use:
+
+| Already installed | With RustHook |
+|---|---|
+| **ScriptHook** (the C++ script hook) | keeps running, with the mods made for it |
+| **ScriptHookDotNet**, **ScriptHookDotNet CE** | keeps running, with its .NET scripts |
+| **aCompleteEditionHook** | keeps running |
+| **FusionFix** | keeps running; RustHook takes it into account |
+| **Any ASI loader** | loads `RustHook.asi` next to your other .asi mods |
+
+When the game starts, RustHook notices them and writes in `GTAIV\RustHook.log` which ones it
+runs alongside.
 
 ## Install
 
