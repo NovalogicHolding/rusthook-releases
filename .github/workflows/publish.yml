@@ -1,11 +1,12 @@
 name: Publish
 
-# The release workflow of RustHook pushes a branch publish/vX.Y.Z here, with the build and its
-# notes in release/. This makes the release vX.Y.Z from it, tagged on main so the tag holds no
-# build files, and then removes the branch. A file release/draft makes the release a draft.
+# The release workflow of RustHook pushes a tag publish/vX.Y.Z here, on a commit with the build
+# and its notes in release/. This makes the release vX.Y.Z from it, tagged on main so the
+# release tag holds no build files, and then removes the publish tag. A file release/draft
+# makes the release a draft. (A tag, not a branch: GitHub offers no pull request for a tag.)
 on:
     push:
-        branches: ['publish/v*']
+        tags: ['publish/v*']
 
 permissions:
     contents: write
@@ -46,5 +47,5 @@ jobs:
                       --notes-file release/notes.md "${draft[@]}" "${files[@]}"
                   echo "Released $tag"
 
-            - name: Remove the branch
-              run: git push -q origin --delete "$GITHUB_REF_NAME"
+            - name: Remove the publish tag
+              run: git push -q origin --delete "refs/tags/$GITHUB_REF_NAME"
