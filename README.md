@@ -64,6 +64,9 @@ teleports and the world.
 RustHook runs next to ScriptHook, ScriptHookDotNet (also CE), aCompleteEditionHook and
 FusionFix without getting in their way. [More](#runs-next-to-the-mods-you-already-have)
 
+**Highly recommended:** [FusionFix](https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix/releases/latest), for the best
+experience of GTA IV with RustHook.
+
 </td>
 </tr>
 <tr>
@@ -103,8 +106,10 @@ runs alongside.
 
 ## Install
 
-1. **Get an ASI loader.** FusionFix comes with one (and is worth having anyway); any ASI
-   loader for GTA IV works.
+1. **Get [FusionFix](https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix/releases/latest) (highly recommended).** It gives you
+   the best experience of GTA IV with RustHook: it fixes many of the game's own problems, such
+   as the frame rate and the trees, and it comes with the ASI loader RustHook needs. Without
+   FusionFix, any other ASI loader for GTA IV works too.
 2. **Download** `RustHook-<version>.zip` from the
    [latest release](https://github.com/NovalogicHolding/rusthook-releases/releases/latest).
 3. **Unpack it** into the folder with `GTAIV.exe`.
@@ -163,6 +168,7 @@ in-game updater installs RustHook and the Native Trainer from.
 | **Game** | GTA IV: The Complete Edition, 1.2.0.59 and newer |
 | **System** | Windows |
 | **Also needed** | an ASI loader (FusionFix has one) |
+| **Highly recommended** | [FusionFix](https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix/releases/latest), for the best experience of GTA IV with RustHook |
 
 ## Make your own mods
 
