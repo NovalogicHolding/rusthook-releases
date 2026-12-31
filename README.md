@@ -115,6 +115,9 @@ runs alongside.
 3. **Unpack it** into the folder with `GTAIV.exe`.
 4. **Start the game.** Mods go in `GTAIV\RustHook\mods`, each in a folder of its own.
 
+Every step in detail, from finding your game folder to adding mods:
+[Install RustHook](https://docs.rusthook.org/guide/install).
+
 What the zip puts in your game folder:
 
 ```text
